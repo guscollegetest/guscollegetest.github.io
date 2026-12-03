@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
-  <title>Тестовий тренажер — GusCollege Moodle</title>
+  <title>Повний тестовий стенд — GusCollege Moodle v2</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -21,20 +21,21 @@
       align-items: center;
       font-weight: 600;
     }
-    .container { max-width: 860px; margin: 0 auto; }
+    .container { max-width: 900px; margin: 0 auto; }
     .que {
       display: flex;
       gap: 15px;
       margin-bottom: 24px;
     }
     .info {
-      width: 120px;
+      width: 125px;
       background: #f2f4f7;
       border: 1px solid #cad0d7;
       border-radius: 4px;
       padding: 10px;
       font-size: 12px;
       height: fit-content;
+      flex-shrink: 0;
     }
     .info h3 { margin: 0 0 6px 0; font-size: 14px; }
     .content {
@@ -46,7 +47,7 @@
     }
     .qtext {
       font-size: 15px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       line-height: 1.5;
     }
     .answer > div {
@@ -62,16 +63,65 @@
       cursor: pointer;
     }
     label { cursor: pointer; }
+
+    /* Стилі таблиці Match (випадаючі списки) */
+    table.answer {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table.answer td {
+      padding: 8px 6px;
+      vertical-align: middle;
+      font-size: 15px;
+    }
+    table.answer td.text {
+      width: 65%;
+      padding-right: 16px;
+    }
+    table.answer td.control select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #8f959e;
+      border-radius: 6px;
+      background: #fff;
+      font-size: 14px;
+      color: #1d2125;
+      cursor: pointer;
+    }
+
+    /* Стилі текстового введення */
+    input.moodle-text-input {
+      padding: 6px 10px;
+      border: 1px solid #8f959e;
+      border-radius: 6px;
+      font-size: 15px;
+      width: 190px;
+      margin: 0 4px;
+      background: #fff;
+    }
+    textarea.moodle-textarea {
+      width: 100%;
+      min-height: 85px;
+      padding: 10px;
+      border: 1px solid #8f959e;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+
     .controls {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-top: 20px;
+      margin-bottom: 40px;
     }
     .btn-moodle {
       background: #ced4da;
       border: 1px solid #adb5bd;
-      padding: 8px 16px;
+      padding: 9px 16px;
       border-radius: 4px;
       font-size: 14px;
       cursor: pointer;
@@ -80,7 +130,7 @@
       background: #0f6cbf;
       color: #fff;
       border: none;
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: 4px;
       font-size: 14px;
       font-weight: 600;
@@ -88,7 +138,7 @@
     }
     #resultBanner {
       margin-top: 16px;
-      padding: 12px 16px;
+      padding: 14px 18px;
       border-radius: 6px;
       font-weight: 600;
       display: none;
@@ -97,150 +147,201 @@
 </head>
 <body>
   <div class="navbar">
-    <span>guscollege.com — Тестовий стенд Moodle (Бухгалтерський облік)</span>
-    <span style="color:#6c757d; font-size:13px;">Локальна копія розмітки</span>
+    <span>guscollege.com — Повний тестовий стенд Moodle (Radio + Select + Text)</span>
+    <span style="color:#6c757d; font-size:13px;">Для перевірки розширення</span>
   </div>
 
   <div class="container">
-    <!-- Питання 1 -->
-    <div class="que multichoice" data-correct="2">
+    <!-- 1. Звичайний тест (Radio) -->
+    <div class="que multichoice" data-type="radio" data-correct="1">
       <div class="info">
         <h3>Питання 1</h3>
-        <div>Відповіді ще не було</div>
+        <div>Тип: вибір (radio)</div>
         <div>Балів: 1,00</div>
       </div>
       <div class="content">
         <div class="formulation">
-          <div class="qtext">Інформація про доходи, витрати та фінансові результати міститься у:</div>
+          <div class="qtext">At the railway station, if you want a ticket that allows you to go to your destination and back, you should ask for a...</div>
           <div class="answer">
             <div class="r0">
               <input type="radio" name="q1" id="q1_0" value="0">
-              <label for="q1_0">a. Балансі</label>
+              <label for="q1_0">a. one-way fare</label>
             </div>
             <div class="r1">
               <input type="radio" name="q1" id="q1_1" value="1">
-              <label for="q1_1">b. Звіті про рух грошових коштів</label>
+              <label for="q1_1">b. return ticket</label>
             </div>
             <div class="r0">
               <input type="radio" name="q1" id="q1_2" value="2">
-              <label for="q1_2">c. Звіті про фінансові результати (Звіті про сукупний дохід)</label>
+              <label for="q1_2">c. boarding pass</label>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Питання 2 -->
-    <div class="que multichoice" data-correct="0">
+    <!-- 2. Відповідність (Select / Match) -->
+    <div class="que match" data-type="select">
       <div class="info">
         <h3>Питання 2</h3>
-        <div>Відповіді ще не було</div>
-        <div>Балів: 1,00</div>
+        <div>Тип: списки (select)</div>
+        <div>Балів: 3,00</div>
       </div>
       <div class="content">
         <div class="formulation">
-          <div class="qtext">Чиста вартість активів підприємства дорівнює:</div>
-          <div class="answer">
-            <div class="r0">
-              <input type="radio" name="q2" id="q2_0" value="0">
-              <label for="q2_0">a. вартості власного капіталу</label>
-            </div>
-            <div class="r1">
-              <input type="radio" name="q2" id="q2_1" value="1">
-              <label for="q2_1">b. сумі оборотних активів</label>
-            </div>
-            <div class="r0">
-              <input type="radio" name="q2" id="q2_2" value="2">
-              <label for="q2_2">c. сумі пасивів</label>
-            </div>
-          </div>
+          <div class="qtext">Match the term with its definition:</div>
+          <table class="answer">
+            <tbody>
+              <tr class="r0">
+                <td class="text">services or items (like Wi-Fi or breakfast) provided by the hotel free of charge for the guest</td>
+                <td class="control">
+                  <select data-correct="complimentary">
+                    <option value="">Вибрати...</option>
+                    <option value="excess baggage fee">excess baggage fee</option>
+                    <option value="complimentary">complimentary</option>
+                    <option value="Richard Branson">Richard Branson</option>
+                    <option value="reach a consensus">reach a consensus</option>
+                  </select>
+                </td>
+              </tr>
+              <tr class="r1">
+                <td class="text">an additional fee charged when a suitcase exceeds the airline's weight limit</td>
+                <td class="control">
+                  <select data-correct="excess baggage fee">
+                    <option value="">Вибрати...</option>
+                    <option value="excess baggage fee">excess baggage fee</option>
+                    <option value="complimentary">complimentary</option>
+                    <option value="Richard Branson">Richard Branson</option>
+                    <option value="reach a consensus">reach a consensus</option>
+                  </select>
+                </td>
+              </tr>
+              <tr class="r0">
+                <td class="text">a financial professional who founded the Virgin Group and is a symbol of British entrepreneurship</td>
+                <td class="control">
+                  <select data-correct="Richard Branson">
+                    <option value="">Вибрати...</option>
+                    <option value="excess baggage fee">excess baggage fee</option>
+                    <option value="complimentary">complimentary</option>
+                    <option value="Richard Branson">Richard Branson</option>
+                    <option value="reach a consensus">reach a consensus</option>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
 
-    <!-- Питання 3 -->
-    <div class="que multichoice" data-correct="1">
+    <!-- 3. Пропуск слова в реченні (Short Answer input[type="text"]) -->
+    <div class="que shortanswer" data-type="text" data-correct="gate">
       <div class="info">
         <h3>Питання 3</h3>
-        <div>Відповіді ще не було</div>
+        <div>Тип: пропуск слова</div>
         <div>Балів: 1,00</div>
       </div>
       <div class="content">
         <div class="formulation">
-          <div class="qtext">Звіт про фінансові результати будується за принципом:</div>
-          <div class="answer">
-            <div class="r0">
-              <input type="radio" name="q3" id="q3_0" value="0">
-              <label for="q3_0">a. касовим методом</label>
-            </div>
-            <div class="r1">
-              <input type="radio" name="q3" id="q3_1" value="1">
-              <label for="q3_1">b. нарахування та відповідності доходів і витрат</label>
-            </div>
-            <div class="r0">
-              <input type="radio" name="q3" id="q3_2" value="2">
-              <label for="q3_2">c. історичної вартості</label>
-            </div>
+          <div class="qtext">
+            When you arrive at the airport, you should check the flight information board to find out which
+            <input type="text" class="moodle-text-input" placeholder="...">
+            your flight is departing from.
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Питання 4 -->
-    <div class="que multichoice" data-correct="0">
+    <!-- 4. Відкрите текстове поле (Коротко / Довго) -->
+    <div class="que essay" data-type="essay">
       <div class="info">
         <h3>Питання 4</h3>
-        <div>Відповіді ще не було</div>
-        <div>Балів: 1,00</div>
+        <div>Тип: текстова відповідь</div>
+        <div>Балів: 2,00</div>
       </div>
       <div class="content">
         <div class="formulation">
-          <div class="qtext">Перший тип змін в балансі (А+Х-Х = П) означає:</div>
-          <div class="answer">
-            <div class="r0">
-              <input type="radio" name="q4" id="q4_0" value="0">
-              <label for="q4_0">a. зміни відбуваються лише в активі, валюта балансу не змінюється</label>
-            </div>
-            <div class="r1">
-              <input type="radio" name="q4" id="q4_1" value="1">
-              <label for="q4_1">b. зміни відбуваються лише в пасиві, валюта балансу не змінюється</label>
-            </div>
-            <div class="r0">
-              <input type="radio" name="q4" id="q4_2" value="2">
-              <label for="q4_2">c. збільшується актив і пасив одночасно</label>
-            </div>
-          </div>
+          <div class="qtext">Поясніть своїми словами, що таке "culture shock" у діловому спілкуванні:</div>
+          <textarea class="moodle-textarea" placeholder="Введіть відповідь..."></textarea>
         </div>
       </div>
     </div>
 
     <div class="controls">
-      <button class="btn-moodle" onclick="location.reload()">Очистити вибір (F5)</button>
-      <button class="btn-check" onclick="checkAnswers()">Перевірити правильність відповідей</button>
+      <button class="btn-moodle" onclick="location.reload()">Очистити все (F5)</button>
+      <button class="btn-check" onclick="checkAll()">Перевірити результати тесту</button>
     </div>
     <div id="resultBanner"></div>
   </div>
 
   <script>
-    function checkAnswers() {
-      const blocks = document.querySelectorAll('.que');
-      let score = 0;
-      blocks.forEach((b) => {
-        const correct = b.getAttribute('data-correct');
-        const checked = b.querySelector('input[type="radio"]:checked');
-        const content = b.querySelector('.content');
+    function checkAll() {
+      let passed = 0;
+      let total = 0;
+
+      // 1. Перевірка radio
+      document.querySelectorAll('.que[data-type="radio"]').forEach(q => {
+        total++;
+        const correct = q.getAttribute('data-correct');
+        const checked = q.querySelector('input[type="radio"]:checked');
+        const content = q.querySelector('.content');
         if (checked && checked.value === correct) {
-          score++;
+          passed++;
           content.style.border = '2px solid #198754';
         } else {
           content.style.border = '2px solid #dc3545';
         }
       });
+
+      // 2. Перевірка select
+      document.querySelectorAll('.que[data-type="select"]').forEach(q => {
+        const selects = q.querySelectorAll('select');
+        let allOk = true;
+        selects.forEach(sel => {
+          total++;
+          if (sel.value === sel.getAttribute('data-correct')) {
+            passed++;
+            sel.style.border = '2px solid #198754';
+          } else {
+            allOk = false;
+            sel.style.border = '2px solid #dc3545';
+          }
+        });
+        q.querySelector('.content').style.border = allOk ? '2px solid #198754' : '2px solid #dc3545';
+      });
+
+      // 3. Перевірка пропуску слова
+      document.querySelectorAll('.que[data-type="text"]').forEach(q => {
+        total++;
+        const expected = q.getAttribute('data-correct').toLowerCase();
+        const val = q.querySelector('input[type="text"]').value.trim().toLowerCase();
+        const content = q.querySelector('.content');
+        if (val.includes(expected)) {
+          passed++;
+          content.style.border = '2px solid #198754';
+        } else {
+          content.style.border = '2px solid #dc3545';
+        }
+      });
+
+      // 4. Перевірка текстового поля
+      document.querySelectorAll('.que[data-type="essay"]').forEach(q => {
+        total++;
+        const val = q.querySelector('textarea').value.trim();
+        const content = q.querySelector('.content');
+        if (val.length > 5) {
+          passed++;
+          content.style.border = '2px solid #198754';
+        } else {
+          content.style.border = '2px solid #dc3545';
+        }
+      });
+
       const banner = document.getElementById('resultBanner');
       banner.style.display = 'block';
-      banner.style.background = score === blocks.length ? '#d1e7dd' : '#fff3cd';
+      banner.style.background = passed === total ? '#d1e7dd' : '#fff3cd';
       banner.style.color = '#0f5132';
-      banner.textContent = `Результат тесту: ${score} з ${blocks.length} правильних відповідей!`;
+      banner.textContent = `Перевірка завершена: виконано правильно ${passed} із ${total} пунктів!`;
     }
   </script>
 </body>
